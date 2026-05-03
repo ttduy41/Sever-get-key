@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLUORITE INFINITE KEY SERVER</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #00ffcc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .container {
+            position: relative;
+            padding: 40px;
+            border: 2px solid #00ffcc;
+            background: rgba(0, 255, 204, 0.05);
+            box-shadow: 0 0 20px #00ffcc, inset 0 0 10px #00ffcc;
+            border-radius: 10px;
+            text-align: center;
+        }
+        h2 { margin-bottom: 20px; text-shadow: 2px 2px #ff0055; }
+        .status { font-size: 1.5em; font-weight: bold; border-top: 1px solid #00ffcc; padding-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Fluorite System</h2>
+        <div id="display" class="status">Initializing...</div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const userKey = urlParams.get('key');
+        
+        // KEY GỐC CỐ ĐỊNH
+        const MASTER_PREFIX = "09teamvn"; 
+
+        const display = document.getElementById('display');
+
+        // Logic: Bất kỳ key nào bắt đầu bằng 09teamvn đều thành công
+        if (userKey && userKey.startsWith(MASTER_PREFIX)) {
+            // Khi app đọc thấy chữ SUCCESS, nó sẽ mở khóa
+            document.body.innerHTML = "SUCCESS";
+        } else if (!userKey) {
+            display.innerText = "Waiting for Key...";
+        } else {
+            display.innerText = "Access Denied";
+            display.style.color = "#ff0055";
+        }
+    </script>
+</body>
+</html>
